@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌌</text></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Particle Universe — Interactive 3D Particle System</title>
+    <meta name="description" content="Explore a breathtaking interactive 3D particle universe. Galaxy spirals, fireworks, tornadoes, explosions, and nebulas at your fingertips." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="app">
+      <!-- Hero Overlay -->
+      <div id="hero-overlay">
+        <div class="hero-content">
+          <div class="hero-badge">✦ Interactive 3D Experience</div>
+          <h1 class="hero-title">
+            <span class="title-line">Particle</span>
+            <span class="title-line accent">Universe</span>
+          </h1>
+          <p class="hero-subtitle">
+            Manipulate thousands of particles in real-time.<br>
+            Click, drag, and scroll to explore cosmic phenomena.
+          </p>
+          <div class="hero-actions">
+            <button id="enter-btn" class="hero-btn primary">
+              <span class="btn-text">Launch Experience</span>
+              <span class="btn-icon">→</span>
+            </button>
+            <button id="skip-btn" class="hero-btn secondary">Show UI</button>
+          </div>
+          <div class="hero-scroll-hint">
+            <span>Scroll to discover</span>
+            <div class="scroll-arrow">↓</div>
+          </div>
+        </div>
+        <div class="hero-bg-particles" id="hero-bg-particles"></div>
+      </div>
+
+      <!-- Preset UI Panel -->
+      <div id="ui-panel" class="ui-hidden">
+        <div class="ui-header">
+          <h2>✦ Controls</h2>
+          <button id="toggle-ui" class="ui-toggle-btn">−</button>
+        </div>
+        <div class="ui-body">
+          <div class="ui-section">
+            <label class="ui-label">Preset</label>
+            <div class="preset-grid" id="preset-grid">
+              <button class="preset-btn active" data-preset="galaxy">🌀 Galaxy</button>
+              <button class="preset-btn" data-preset="fireworks">🎆 Fireworks</button>
+              <button class="preset-btn" data-preset="tornado">🌪️ Tornado</button>
+              <button class="preset-btn" data-preset="explosion">💥 Explosion</button>
+              <button class="preset-btn" data-preset="nebula">🌌 Nebula</button>
+            </div>
+          </div>
+          <div class="ui-section">
+            <label class="ui-label">Colors</label>
+            <div class="color-row">
+              <input type="color" id="color-primary" value="#ff6b6b" />
+              <input type="color" id="color-secondary" value="#48dbfb" />
+              <input type="color" id="color-accent" value="#ffd93d" />
+            </div>
+          </div>
+          <div class="ui-section">
+            <div class="slider-group">
+              <label>Size <span id="size-val">3.0</span></label>
+              <input type="range" id="particle-size" min="0.5" max="10" step="0.1" value="3" />
+            </div>
+            <div class="slider-group">
+              <label>Speed <span id="speed-val">1.0</span></label>
+              <input type="range" id="particle-speed" min="0.1" max="5" step="0.1" value="1" />
+            </div>
+            <div class="slider-group">
+              <label>Spread <span id="spread-val">1.0</span></label>
+              <input type="range" id="particle-spread" min="0.1" max="5" step="0.1" value="1" />
+            </div>
+            <div class="slider-group">
+              <label>Count <span id="count-val">5000</span></label>
+              <input type="range" id="particle-count" min="500" max="20000" step="500" value="5000" />
+            </div>
+          </div>
+          <div class="ui-section">
+            <label class="ui-label">Quality</label>
+            <div class="quality-selector">
+              <button class="quality-btn" data-quality="low">Low</button>
+              <button class="quality-btn" data-quality="medium">Med</button>
+              <button class="quality-btn active" data-quality="high">High</button>
+              <button class="quality-btn" data-quality="ultra">Ultra</button>
+            </div>
+          </div>
+          <div class="ui-section">
+            <button id="spawn-burst" class="action-btn">✦ Spawn Burst</button>
+            <button id="reset-cam" class="action-btn">⟲ Reset Camera</button>
+          </div>
+        </div>
+        <div class="ui-footer">
+          <span class="fps-counter" id="fps-counter">60 FPS</span>
+          <span class="particle-count" id="particle-counter">5000 particles</span>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

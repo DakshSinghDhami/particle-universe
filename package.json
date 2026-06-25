@@ -1,0 +1,22 @@
+{
+  "name": "particle-universe",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 3401",
+    "build": "tsc && vite build",
+    "preview": "vite preview --port 3401"
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "puppeteer-core": "^25.2.1",
+    "three": "^0.162.0",
+    "ws": "^8.21.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.162.0",
+    "typescript": "^5.3.3",
+    "vite": "^5.1.0"
+  }
+}
